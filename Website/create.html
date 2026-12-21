@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="Create my portfolio" data-fr="Créer mon portfolio">Create my portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .generator-intro { max-width: 700px; }
+    .generator-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .generator-card { min-width: 0; border-top: 1px solid var(--line); }
+    .generator-form, .generator-form label { display: grid; gap: 0.75rem; }
+    .generator-form textarea { min-height: 90px; }
+    .field-hint { margin: -0.4rem 0 0; font-size: 0.9rem; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .secondary-button { border-color: var(--line); background: transparent; color: var(--ink); }
+    .preview-frame, .preview-placeholder { width: 100%; min-height: 420px; border: 1px solid var(--line); background: #fff; }
+    .preview-placeholder { display: grid; place-items: center; padding: 1rem; text-align: center; }
+    .status-message { min-height: 1.5em; margin: 0; }
+    @media (max-width: 760px) { .generator-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation" data-en-aria-label="Main navigation" data-fr-aria-label="Navigation principale">
+      <a href="index.html" data-en="Gaspard’s Portfolio Kit" data-fr="L’atelier portfolio de Gaspard">Gaspard’s Portfolio Kit</a>
+      <ul>
+        <li><a href="index.html" data-en="Home" data-fr="Accueil">Home</a></li>
+        <li><a href="about.html" data-en="Features" data-fr="Fonctionnalités">Features</a></li>
+        <li><a href="create.html" data-en="Make a page" data-fr="Créer ma page">Make a page</a></li>
+        <li><a href="map.html" data-en="Sitemap" data-fr="Plan du site">Sitemap</a></li>
+      </ul>
+      <div class="language-switch" role="group" aria-label="Language" data-en-aria-label="Language" data-fr-aria-label="Langue">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="fr" aria-pressed="false">FR</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="generator-main">
+    <div class="generator-intro">
+      <h1 data-en="A page for your work" data-fr="Une page pour tes projets">A page for your work</h1>
+      <p data-en="Add a short bio, a few skills, and the projects you want people to see. Check the preview, then save the page to your computer." data-fr="Ajoute une courte présentation, quelques compétences et les projets que tu veux montrer. Vérifie l’aperçu, puis enregistre la page sur ton ordinateur.">Add a short bio, a few skills, and the projects you want people to see. Check the preview, then save the page to your computer.</p>
+    </div>
+
+    <div class="generator-layout">
+      <section class="generator-card" aria-labelledby="form-title">
+        <h2 id="form-title" data-en="Your details" data-fr="Tes informations">Your details</h2>
+        <form id="portfolio-form" class="generator-form">
+          <label for="name"><span data-en="Full name" data-fr="Nom complet">Full name</span>
+            <input id="name" name="name" autocomplete="name" maxlength="80" required>
+          </label>
+
+          <label for="role"><span data-en="Job title or specialty" data-fr="Métier ou spécialité">Job title or specialty</span>
+            <input id="role" name="role" maxlength="100" data-en-placeholder="e.g. Web developer" data-fr-placeholder="Ex. Développeuse web" placeholder="e.g. Web developer" required>
+          </label>
+
+          <label for="bio"><span data-en="About you" data-fr="Présentation">About you</span>
+            <textarea id="bio" name="bio" maxlength="1000" data-en-placeholder="Introduce yourself in a few sentences." data-fr-placeholder="Présente-toi en quelques phrases." placeholder="Introduce yourself in a few sentences." required></textarea>
+          </label>
+
+          <label for="skills"><span data-en="Skills" data-fr="Compétences">Skills</span>
+            <textarea id="skills" name="skills" maxlength="1000" placeholder="HTML, CSS, JavaScript" required></textarea>
+          </label>
+          <p class="field-hint" data-en="Separate skills with commas or line breaks." data-fr="Sépare les compétences par des virgules ou des retours à la ligne.">Separate skills with commas or line breaks.</p>
+
+          <label for="projects"><span data-en="Projects" data-fr="Projets">Projects</span>
+            <textarea id="projects" name="projects" maxlength="3000" data-en-placeholder="My website | A responsive website&#10;Weather app | A weather app built with JavaScript" data-fr-placeholder="Mon site | Création d'un site responsive&#10;Application météo | Une application météo en JavaScript" placeholder="My website | A responsive website&#10;Weather app | A weather app built with JavaScript"></textarea>
+          </label>
+          <p class="field-hint" data-en="One project per line. You can use “Name | Description”." data-fr="Un projet par ligne. Tu peux écrire « Nom | Description ».">One project per line. You can use “Name | Description”.</p>
+
+          <label for="email"><span data-en="Email address (optional)" data-fr="Adresse e-mail (facultatif)">Email address (optional)</span>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" data-en="Generate preview" data-fr="Générer l’aperçu">Generate preview</button>
+            <button type="button" class="secondary-button" id="download-button" disabled data-en="Download portfolio" data-fr="Télécharger le portfolio">Download portfolio</button>
+          </div>
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="generator-card" aria-labelledby="preview-title">
+        <h2 id="preview-title" data-en="Preview" data-fr="Aperçu">Preview</h2>
+        <div id="preview-placeholder" class="preview-placeholder">
+          <p data-en="Your portfolio will appear here after you complete the form and generate a preview." data-fr="Ton portfolio apparaîtra ici après avoir rempli le formulaire et généré l’aperçu.">Your portfolio will appear here after you complete the form and generate a preview.</p>
+        </div>
+        <iframe id="preview-frame" class="preview-frame" data-en-title="Generated portfolio preview" data-fr-title="Aperçu du portfolio généré" title="Generated portfolio preview" hidden></iframe>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p data-en="Made by Gaspard. Take it, change it, make it yours." data-fr="Créé par Gaspard. Reprends-le, modifie-le, fais-en ton site.">Made by Gaspard. Take it, change it, make it yours.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('portfolio-form');
+    const preview = document.getElementById('preview-frame');
+    const placeholder = document.getElementById('preview-placeholder');
+    const downloadButton = document.getElementById('download-button');
+    const statusMessage = document.getElementById('status-message');
+    let generatedHTML = '';
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    function makePortfolio(data) {
+      const language = document.documentElement.lang;
+      const labels = language === 'fr'
+        ? { about: 'À propos', skills: 'Compétences', projects: 'Projets', contact: 'Contact', portfolio: 'Portfolio de' }
+        : { about: 'About', skills: 'Skills', projects: 'Projects', contact: 'Contact', portfolio: 'Portfolio by' };
+      const skills = data.skills
+        .split(/[,\n]/)
+        .map((skill) => skill.trim())
+        .filter(Boolean);
+      const projects = data.projects
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          const separator = line.indexOf('|');
+          const name = separator === -1 ? line : line.slice(0, separator).trim();
+          const description = separator === -1 ? '' : line.slice(separator + 1).trim();
+          return `<article class="project"><h3>${escapeHTML(name)}</h3>${description ? `<p>${escapeHTML(description)}</p>` : ''}</article>`;
+        });
+
+      return `<!DOCTYPE html>
+<html lang="${language}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${language === 'fr' ? 'Portfolio de' : 'Portfolio by'} ${escapeHTML(data.name)}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #302744; font: 16px/1.6 Arial, sans-serif; }
+    header, section, footer { padding: 1.5rem; border-bottom: 1px solid #e6dff0; }
+    main { max-width: 760px; margin: auto; }
+    h1, h2, h3 { font-family: Arial, sans-serif; font-weight: 500; }
+    h2 { color: #8069aa; }
+    .skills, .projects { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .skill, .project { padding: 0.5rem; border: 1px solid #e6dff0; }
+    footer { color: #6d6678; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>${escapeHTML(data.name)}</h1>
+    <p>${escapeHTML(data.role)}</p>
+  </header>
+  <main>
+    <section><h2>${labels.about}</h2><p>${escapeHTML(data.bio).replace(/\n/g, '<br>')}</p></section>
+    <section><h2>${labels.skills}</h2><div class="skills">${skills.map((skill) => `<div class="skill">${escapeHTML(skill)}</div>`).join('')}</div></section>
+    ${projects.length ? `<section><h2>${labels.projects}</h2><div class="projects">${projects.join('')}</div></section>` : ''}
+    ${data.email ? `<section><h2>${labels.contact}</h2><p><a href="mailto:${escapeHTML(data.email)}">${escapeHTML(data.email)}</a></p></section>` : ''}
+  </main>
+  <footer><p>${labels.portfolio} ${escapeHTML(data.name)}</p></footer>
+</body>
+</html>`;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      generatedHTML = makePortfolio(data);
+      preview.srcdoc = generatedHTML;
+      preview.hidden = false;
+      placeholder.hidden = true;
+      downloadButton.disabled = false;
+      statusMessage.textContent = document.documentElement.lang === 'fr'
+        ? 'Aperçu généré. Tu peux maintenant télécharger ton portfolio.'
+        : 'Preview generated. You can now download your portfolio.';
+    });
+
+    downloadButton.addEventListener('click', () => {
+      if (!generatedHTML) return;
+
+      const file = new Blob([generatedHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'my-portfolio.html';
+      link.click();
+      URL.revokeObjectURL(url);
+      statusMessage.textContent = document.documentElement.lang === 'fr'
+        ? 'Ton portfolio a été téléchargé.'
+        : 'Your portfolio has been downloaded.';
+    });
+
+    form.addEventListener('input', () => {
+      if (generatedHTML) {
+        generatedHTML = '';
+        downloadButton.disabled = true;
+        statusMessage.textContent = document.documentElement.lang === 'fr'
+          ? 'Les informations ont changé. Génère à nouveau l’aperçu avant de télécharger.'
+          : 'Your details changed. Generate a new preview before downloading.';
+      }
+    });
+
+    window.addEventListener('site-language-change', ({ detail }) => {
+      if (!generatedHTML) return;
+      generatedHTML = makePortfolio(Object.fromEntries(new FormData(form).entries()));
+      preview.srcdoc = generatedHTML;
+      statusMessage.textContent = detail.language === 'fr'
+        ? 'Aperçu généré. Tu peux maintenant télécharger ton portfolio.'
+        : 'Preview generated. You can now download your portfolio.';
+    });
+  </script>
+  <script src="language.js"></script>
+</body>
+</html>
